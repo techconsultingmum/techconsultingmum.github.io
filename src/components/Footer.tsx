@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Linkedin, Twitter, Youtube, Mail, Phone } from 'lucide-react';
 import logoImg from '@/assets/logo.png';
+import { industries } from '@/data/industries-data.mjs';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -25,12 +26,16 @@ const Footer = () => {
       { label: 'API Reference', href: '/api-reference' },
       { label: 'Get Started', href: '/get-started' },
     ],
+    industries: industries.map((industry) => ({
+      label: industry.name,
+      href: `/industries/${industry.slug}/`,
+    })),
   };
 
   return (
     <footer className="border-t border-border bg-card/50">
       <div className="container mx-auto px-4 py-16">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12">
+        <div className="grid grid-cols-2 gap-8 md:grid-cols-6 lg:gap-10">
           {/* Brand */}
           <div className="col-span-2 md:col-span-1">
             <Link to="/" className="flex items-center gap-3 mb-6">
@@ -79,6 +84,20 @@ const Footer = () => {
                     to={link.href}
                     className="text-muted-foreground hover:text-foreground text-sm transition-colors"
                   >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Industries */}
+          <div className="col-span-2">
+            <h4 className="font-semibold text-foreground mb-4">Industries</h4>
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-3">
+              {links.industries.map((link) => (
+                <li key={link.href}>
+                  <Link to={link.href} className="text-muted-foreground hover:text-foreground text-sm transition-colors">
                     {link.label}
                   </Link>
                 </li>

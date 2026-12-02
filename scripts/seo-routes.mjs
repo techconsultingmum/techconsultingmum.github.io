@@ -1,5 +1,6 @@
 export const SITE_URL = "https://agenticailab.in";
 export const OG_IMAGE = `${SITE_URL}/og-image.png`;
+import { industries } from "../src/data/industries-data.mjs";
 
 export const blogPosts = [
   {
@@ -73,6 +74,7 @@ const baseRoutes = [
   { path: "/services/multi-agent-systems/", title: "Multi-Agent AI Systems", description: "Build coordinated multi-agent AI systems that automate complex enterprise processes at scale.", priority: "0.8", changefreq: "monthly" },
   { path: "/services/ai-integration/", title: "Enterprise AI Integration", description: "Integrate AI agents, LLMs, and automation into your existing enterprise systems and workflows.", priority: "0.8", changefreq: "monthly" },
   { path: "/services/strategy-consulting/", title: "AI Strategy Consulting", description: "Plan governed AI adoption with practical strategy, architecture, and implementation roadmaps.", priority: "0.8", changefreq: "monthly" },
+  { path: "/industries/", title: "Industries We Serve", description: "Industry-focused technology solutions that help organizations navigate complex challenges, accelerate digital transformation, and grow sustainably.", priority: "0.9", changefreq: "monthly" },
   { path: "/documentation/", title: "AgenticAI Lab Documentation", description: "Browse AgenticAI Lab documentation for services, APIs, architecture, governance, and implementation guidance.", priority: "0.6", changefreq: "monthly" },
   { path: "/docs/", title: "AgenticAI Lab Docs", description: "Browse AgenticAI Lab docs for service categories, AI systems, APIs, and implementation guidance.", priority: "0.6", changefreq: "monthly" },
   { path: "/unsubscribe/", title: "Unsubscribe", description: "Manage your AgenticAI Lab newsletter subscription preferences.", priority: "0.2", changefreq: "yearly", noIndex: true },
@@ -84,6 +86,13 @@ const baseRoutes = [
 
 export const routes = [
   ...baseRoutes,
+  ...industries.map((industry) => ({
+    path: `/industries/${industry.slug}/`,
+    title: industry.seoTitle,
+    description: industry.seoDescription,
+    priority: "0.7",
+    changefreq: "monthly",
+  })),
   ...blogPosts.map((post) => ({
     path: `/blog/${post.slug}/`,
     title: post.title,

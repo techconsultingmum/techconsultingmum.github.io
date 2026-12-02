@@ -9,3 +9,9 @@
 - [x] Forms/features (lead, newsletter, feedback, careers, /admin) verified in prior rounds
 
 Pending user actions (unchanged): verify Resend domain agenticailab.in; verify GSC property.
+
+## Industries Section — IN PROGRESS
+- [ ] Add the industries overview and 15 dedicated, SEO-ready industry pages
+- [ ] Integrate all industry links into desktop/mobile navigation and the footer
+- [ ] Add industry routes to static SEO metadata and the sitemap
+- [ ] Verify routes, navigation, responsive rendering, and preview build

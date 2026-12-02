@@ -10,6 +10,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { industries } from '@/data/industries-data.mjs';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -22,6 +23,11 @@ const Header = () => {
     { label: 'AI Integration', href: '/services/ai-integration' },
     { label: 'Strategy Consulting', href: '/services/strategy-consulting' },
   ];
+
+  const industryLinks = industries.map((industry) => ({
+    label: industry.name,
+    href: `/industries/${industry.slug}/`,
+  }));
 
   const navLinks = [
     { label: 'Case Studies', href: '/case-studies', isRoute: true },
@@ -55,7 +61,7 @@ const Header = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-8" aria-label="Main navigation">
+          <nav className="hidden md:flex items-center gap-6" aria-label="Main navigation">
             {/* Services Dropdown */}
             <DropdownMenu>
               <DropdownMenuTrigger className="flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors duration-300 font-medium bg-transparent border-none cursor-pointer">
@@ -70,6 +76,25 @@ const Header = () => {
                     </Link>
                   </DropdownMenuItem>
                 ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+
+            <DropdownMenu>
+              <DropdownMenuTrigger className="flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors duration-300 font-medium bg-transparent border-none cursor-pointer">
+                Industries
+                <ChevronDown className="w-4 h-4" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="start" className="w-[42rem] max-w-[calc(100vw-2rem)] p-3">
+                <DropdownMenuItem asChild className="mb-2 border-b border-border font-semibold">
+                  <Link to="/industries/" className="cursor-pointer">All Industries</Link>
+                </DropdownMenuItem>
+                <div className="grid grid-cols-3 gap-x-1 gap-y-1">
+                  {industryLinks.map((industry) => (
+                    <DropdownMenuItem key={industry.href} asChild className="min-h-10 whitespace-normal text-sm leading-tight">
+                      <Link to={industry.href} className="cursor-pointer">{industry.label}</Link>
+                    </DropdownMenuItem>
+                  ))}
+                </div>
               </DropdownMenuContent>
             </DropdownMenu>
 
@@ -131,6 +156,24 @@ const Header = () => {
                   {service.label}
                 </Link>
               ))}
+            </div>
+
+            <div className="space-y-2 border-t border-border pt-4">
+              <Link to="/industries/" onClick={() => setIsMenuOpen(false)} className="block text-sm font-semibold text-foreground">
+                Industries
+              </Link>
+              <div className="grid grid-cols-2 gap-x-4">
+                {industryLinks.map((industry) => (
+                  <Link
+                    key={industry.href}
+                    to={industry.href}
+                    onClick={() => setIsMenuOpen(false)}
+                    className="block py-1 text-sm text-muted-foreground hover:text-foreground"
+                  >
+                    {industry.label}
+                  </Link>
+                ))}
+              </div>
             </div>
             
             <div className="border-t border-border pt-4">
