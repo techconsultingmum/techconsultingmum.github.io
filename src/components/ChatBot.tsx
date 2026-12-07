@@ -213,12 +213,12 @@ const ChatBot = () => {
 
       if (!resp.ok || !resp.body) {
         let msg = "Something went wrong. Please try again.";
-        if (resp.status === 401) msg = "Chat is temporarily unavailable. Please refresh the page and try again.";
-        if (resp.status === 429) msg = "Too many requests. Please wait a moment.";
+        if (resp.status === 401) msg = "The chat connection was rejected. Please refresh the page and try again.";
+        else if (resp.status === 429) msg = "Too many requests. Please wait a moment.";
         else if (resp.status === 402) msg = "AI service unavailable. Please contact support.";
         try {
           const j = await resp.json();
-          if (j?.error) msg = j.error;
+          if (resp.status !== 401 && j?.error) msg = j.error;
         } catch { /* ignore */ }
         throw new Error(msg);
       }

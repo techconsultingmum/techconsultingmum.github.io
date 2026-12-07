@@ -15,3 +15,7 @@ Pending user actions (unchanged): verify Resend domain agenticailab.in; verify G
 - [x] Integrated all industry links into desktop/mobile navigation and the footer
 - [x] Added industry routes to static SEO metadata and the sitemap
 - [x] Verified all detail routes and sections, navigation, mobile layout, and preview build
+
+## Chat Authorization — DONE
+- [x] Allow the public chat widget to call the chat function with the API-key header even when Authorization is absent
+- [x] Add targeted Deno tests and verify streamed responses through the deployed function and website preview

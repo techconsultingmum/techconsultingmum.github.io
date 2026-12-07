@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
+import { isAuthorizedChatRequest } from "../_shared/chat-auth.ts";
 
 // Allowed origins for CORS - restrict to known domains
 const ALLOWED_ORIGINS = [
@@ -179,19 +180,14 @@ serve(async (req) => {
       });
     }
 
-    // Require the project publishable/anon key so random callers without the
-    // token cannot hit the endpoint. This is not a user auth boundary, but it
-    // filters out drive-by abuse.
+    // Chat is a public website feature, so a signed-in user token is not
+    // required. The API-key header is required for the project gateway.
     const authHeader = req.headers.get("authorization") || "";
     const bearer = authHeader.toLowerCase().startsWith("bearer ")
       ? authHeader.slice(7).trim()
       : "";
     const apiKeyHeader = req.headers.get("apikey")?.trim() || "";
-    // The gateway has already accepted the project's public API key before
-    // invoking this function. Require the client to provide that same key in
-    // both conventional headers without comparing it to runtime secrets,
-    // which can differ during publishable-key rotation.
-    if (!bearer || !apiKeyHeader || bearer !== apiKeyHeader) {
+    if (!isAuthorizedChatRequest(req.headers)) {
       const clientIp = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
                        req.headers.get("cf-connecting-ip") ||
                        "unknown";
